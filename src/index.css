@@ -1,0 +1,182 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource/be-vietnam-pro/300.css';
+@import '@fontsource/be-vietnam-pro/400.css';
+@import '@fontsource/be-vietnam-pro/500.css';
+@import '@fontsource/be-vietnam-pro/600.css';
+@import '@fontsource/be-vietnam-pro/700.css';
+@import 'leaflet/dist/leaflet.css';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * AgriGuard AI — Design tokens
+ * Bảng màu theo yêu cầu thiết kế: Primary #1D633D, Primary Light #87B85A, Secondary #F4C542 ...
+ */
+:root {
+  --radius: 0.625rem;
+
+  --background: #f5f7f4;
+  --foreground: #26352d;
+  --card: #ffffff;
+  --card-foreground: #26352d;
+  --popover: #ffffff;
+  --popover-foreground: #26352d;
+
+  --primary: #1d633d;
+  --primary-foreground: #ffffff;
+  --primary-light: #87b85a;
+  --primary-soft: #e8f1ea;
+
+  --secondary: #f4c542;
+  --secondary-foreground: #3d3008;
+
+  --muted: #f1f4f2;
+  --muted-foreground: #64748b;
+  --accent: #eef4ef;
+  --accent-foreground: #1d633d;
+
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+
+  --border: #e2e8e4;
+  --input: #d7dfda;
+  --ring: #1d633d;
+
+  --success: #16a34a;
+  --warning: #eab308;
+  --elevated: #ea580c;
+  --danger: #dc2626;
+
+  --sidebar: #16492e;
+  --sidebar-foreground: #dcebe0;
+  --sidebar-accent: #1f5c3b;
+  --sidebar-border: #24603f;
+
+  --chart-1: #1d633d;
+  --chart-2: #87b85a;
+  --chart-3: #f4c542;
+  --chart-4: #0e7490;
+  --chart-5: #ea580c;
+}
+
+@theme inline {
+  --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 2px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-light: var(--primary-light);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-elevated: var(--elevated);
+  --color-danger: var(--danger);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --shadow-xs: 0 1px 2px 0 rgb(38 53 45 / 0.04);
+  --shadow-sm: 0 1px 3px 0 rgb(38 53 45 / 0.06), 0 1px 2px -1px rgb(38 53 45 / 0.05);
+  --shadow-md: 0 4px 12px -2px rgb(38 53 45 / 0.08), 0 2px 4px -2px rgb(38 53 45 / 0.04);
+  --shadow-lg: 0 12px 32px -8px rgb(38 53 45 / 0.16);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: 'tnum' 0;
+  }
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(100 116 139 / 0.35) transparent;
+  }
+}
+
+/* Leaflet: đồng bộ font và popup với design system */
+.leaflet-container {
+  font-family: inherit;
+  background: #eef2ee;
+  z-index: 0;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 10px;
+  box-shadow: var(--shadow-lg);
+}
+.leaflet-popup-content {
+  margin: 12px 14px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* In báo cáo (Ctrl/Cmd + P) */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  body {
+    background: #fff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-area {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .recharts-wrapper {
+    break-inside: avoid;
+  }
+}
+.print-only {
+  display: none;
+}

@@ -1,0 +1,100 @@
+# =============================================================================
+# AgriGuard AI — bc15102_fe (React + Vite + TypeScript, npm)
+# =============================================================================
+
+# --- Dependencies -------------------------------------------------------------
+node_modules/
+.pnpm-store/
+# Chỉ dùng npm: package-lock.json được commit; không dùng lockfile của trình quản lý khác.
+yarn.lock
+pnpm-lock.yaml
+bun.lockb
+
+# --- Build output & cache ----------------------------------------------------
+dist/
+dist-ssr/
+build/
+.vite/
+*.tsbuildinfo
+.cache/
+.eslintcache
+.oxlintcache
+.stylelintcache
+
+# --- Môi trường ---------------------------------------------------------------
+# Mọi biến VITE_* bị nhúng vào bundle: KHÔNG bao giờ đặt mật khẩu/token vào đây.
+# Chỉ commit file mẫu và cấu hình build production (không chứa bí mật).
+.env
+.env.*
+!.env.example
+!.env.production
+*.local
+
+# --- Bí mật & chứng chỉ (phòng xa) -------------------------------------------
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+secrets/
+credentials*.json
+
+# --- Cloudflare Workers / wrangler -------------------------------------------
+.wrangler/
+.dev.vars
+.dev.vars.*
+
+# --- Kiểm thử ----------------------------------------------------------------
+coverage/
+*.lcov
+.nyc_output/
+# Playwright (kết quả tạm khi chạy; trình duyệt tải về nằm ngoài repo)
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+# Bằng chứng nghiệm thu (artifacts/<task>/) được commit để PO review,
+# nhưng KHÔNG commit file tải về (CSV báo cáo chứa dữ liệu nghiệp vụ) và ảnh lỗi tạm.
+artifacts/**/downloads/
+artifacts/**/fail-*.png
+
+# --- Logs ---------------------------------------------------------------------
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+# Log kiểm thử trong artifacts là bằng chứng nghiệm thu (đã quét không chứa bí mật)
+!artifacts/**/*.log
+
+# --- Editor & hệ điều hành ---------------------------------------------------
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*~
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+# --- Công cụ AI cục bộ --------------------------------------------------------
+.claude/settings.local.json
+
+# --- Tạm ---------------------------------------------------------------------
+tmp/
+temp/
+*.tmp
+*.bak
+
+artifacts/
+docs/
+
+AGENTS.node_modules
