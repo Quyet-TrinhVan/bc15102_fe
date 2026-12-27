@@ -27,7 +27,7 @@ import { ApiError } from '@/types'
 import { createSeedData } from '../seed/seed'
 
 export const DB_STORAGE_KEY = 'agriguard.demo.db'
-export const DB_VERSION = 3
+export const DB_VERSION = 4
 
 export interface PasswordResetRequest {
   id: string

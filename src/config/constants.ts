@@ -15,7 +15,7 @@ import type {
   VerificationStatus,
 } from '@/types'
 
-export const RISK_LEVELS: RiskLevel[] = ['NORMAL', 'WATCH', 'WARNING', 'CRITICAL']
+export const RISK_LEVELS: RiskLevel[] = ['NORMAL', 'WATCH', 'CRITICAL']
 
 export const RISK_META: Record<
   RiskLevel,

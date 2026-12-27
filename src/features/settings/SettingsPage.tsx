@@ -589,7 +589,7 @@ function NotificationsTab() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                {(['WATCH', 'WARNING', 'CRITICAL'] as RiskLevel[]).map((l) => (
+                {(['WATCH', 'CRITICAL'] as RiskLevel[]).map((l) => (
                   <SelectItem key={l} value={l}>
                     {RISK_META[l].label}
                   </SelectItem>

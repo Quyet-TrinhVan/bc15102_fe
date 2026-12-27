@@ -79,7 +79,7 @@ export default function LoginPage() {
               </div>
               <div>
                 <dt className="text-white/60">Cảnh báo</dt>
-                <dd className="mt-1 font-semibold">4 cấp độ</dd>
+                <dd className="mt-1 font-semibold">3 cấp độ</dd>
               </div>
               <div>
                 <dt className="text-white/60">Nhật ký</dt>

@@ -18,14 +18,8 @@ export const DEFAULT_THRESHOLDS: AlertThreshold[] = [
   {
     level: 'WATCH',
     label: 'Cần theo dõi',
-    minCount: 3,
-    description: 'Mật độ bắt đầu tăng, kiểm tra lộc non và theo dõi sát diễn biến.',
-  },
-  {
-    level: 'WARNING',
-    label: 'Cảnh báo',
     minCount: 5,
-    description: 'Mật độ tăng rõ, cần kiểm tra và xác minh thực địa.',
+    description: 'Mật độ bắt đầu tăng, kiểm tra lộc non và theo dõi sát diễn biến.',
   },
   {
     level: 'CRITICAL',
